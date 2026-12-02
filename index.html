@@ -99,7 +99,7 @@
   }
 </style>
 
-<!-- Meta Pixel -->
+<!-- Meta Pixel: troque 1065101206279687 pelo ID do seu pixel antes de publicar -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -143,7 +143,7 @@ fbq('track', 'PageView');
   <div class="modal-card">
     <h2 id="pergunta-qualificacao">Você ainda é estudante ou você já atende?</h2>
     <button type="button" class="opcao" data-destino="https://wa.me/5521965944207?text=Ol%C3%A1%20Marcos!%20Gostaria%20de%20participar%20da%20imers%C3%A3o%20online%20para%20nutricionistas...">Sou estudante</button>
-    <button type="button" class="opcao" data-destino="https://chat.whatsapp.com/BTEUk6qy1Nu4P6zzo3K5yn">Já atendo</button>
+    <button type="button" class="opcao" data-destino="https://chat.whatsapp.com/BTEUk6qy1Nu4P6zzo3K5yn" data-lead="sim">Já atendo</button>
     <button type="button" class="fechar" id="fechar-qualificacao">Fechar</button>
   </div>
 </div>
@@ -163,7 +163,13 @@ fbq('track', 'PageView');
     var opcoes = modal.querySelectorAll('.opcao');
     for (var i = 0; i < opcoes.length; i++) {
       opcoes[i].addEventListener('click', function(){
-        window.location.href = this.getAttribute('data-destino');
+        var destino = this.getAttribute('data-destino');
+        if (this.getAttribute('data-lead') === 'sim' && typeof fbq === 'function') {
+          fbq('track', 'Lead');
+          setTimeout(function(){ window.location.href = destino; }, 400);
+        } else {
+          window.location.href = destino;
+        }
       });
     }
   })();
